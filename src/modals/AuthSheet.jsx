@@ -48,13 +48,13 @@ export function AuthSheet({ close, success }) {
       });
 
       if (response.ok) {
-        const data = await response.json(); // Leemos JSON
+        const data = await response.json(); 
         
-        // GUARDAMOS EN SESSION STORAGE
+        
         sessionStorage.setItem("token", data.token);
         sessionStorage.setItem("nombre", data.nombre);
         
-        // ENVIAMOS EL OBJETO (¡No un booleano!)
+        
         success({ isRegister: register, nombre: data.nombre }); 
       } else {
         const errorText = await response.text();

@@ -1,4 +1,4 @@
-import logoImage from "../assets/logo-ecoguia.png"; // Tu ruta de imagen
+import logoImage from "../assets/logo-ecoguia.webp"; // Tu ruta de imagen
 
 export function Logo({ compact = false }) {
   return (
