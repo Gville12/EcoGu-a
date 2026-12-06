@@ -117,7 +117,7 @@ export default function App() {
           <AuthSheet 
             close={() => setAuth(false)} 
             success={(data) => { 
-              console.log("Datos recibidos del login:", data); // <-- AÑADE ESTO PARA VER QUÉ LLEGA
+              console.log("Datos recibidos del login:", data);
               setAuth(false); 
               setUserName(data.nombre); 
               showToast(data.isRegister ? "Cuenta creada y datos guardados" : "Sesión iniciada correctamente"); 
