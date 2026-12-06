@@ -21,7 +21,7 @@ EcoGuía es una aplicación web desarrollada en React para la gestión de residu
 **Estado del proyecto:** Finalizado (entrega final DAD).
 
 ### Screenshot
-![Captura de Inicio](assets/inicio.png)
+![Captura de Inicio](src/assets/inicio.png)
 
 ---
 
@@ -99,7 +99,7 @@ La aplicación está diseñada para ser intuitiva y fácil de usar:
 - **Feedback constante:** Mensajes de carga, error de conexión, validación de campos y confirmación de acciones (toasts).
 - **Formularios validados:** El login comprueba que el email tenga @ y la contraseña al menos 6 caracteres antes de enviar.
 
-![Captura de Búsqueda](assets/busqueda.png)
+![Captura de Búsqueda](src/assets/busqueda.png)
 
 ---
 
@@ -114,7 +114,7 @@ Se han implementado las siguientes medidas de accesibilidad:
 - **Tamaño de fuente ajustable:** Opción en el perfil para cambiar el tamaño del texto.
 - **Contraste de colores:** Se ha verificado que cumple los ratios mínimos de la WCAG.
 
-![Captura de Perfil con Modo Oscuro](assets/perfil_oscuro.png)
+![Captura de Perfil con Modo Oscuro](src/assets/perfil_oscuro.png)
 
 ---
 
@@ -127,7 +127,7 @@ El diseño sigue una paleta de colores corporativa basada en verdes y tonos crem
 - **Iconografía personalizada:** Iconos SVG propios.
 - **Responsive:** Adaptado a móvil, tablet y escritorio (Mobile First).
 
-![Captura de Mapa](assets/mapa.png)
+![Captura de Mapa](src/assets/mapa.png)
 
 ---
 
@@ -165,4 +165,4 @@ Para probar la aplicación en local:
 - Buenas Prácticas: 100/100
 - SEO: 83/100
 
-![Captura de Lighthouse](assets/lighthouse.png)
+![Captura de Lighthouse](src/assets/lighthouse.png)
