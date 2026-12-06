@@ -26,6 +26,7 @@ export default function App() {
   
   const [userName, setUserName] = useState(sessionStorage.getItem("nombre") || null);
   const logged = userName !== null;
+
   
   const isOnline = useOnlineStatus();
 
@@ -73,7 +74,7 @@ export default function App() {
           />
         )}
         
-        {activePage === "help" && <HelpScreen goBack={() => setActivePage("profile")} />}
+        {activePage === "help" && <HelpScreen userName={userName} goBack={() => setActivePage("profile")} />}
         {activePage === "error" && <ErrorScreen goHome={() => setActivePage("home")} />}
 
         <BottomNav active={activePage} setActive={setActivePage} />

@@ -5,11 +5,20 @@ import { Icon } from "../components/Icon";
 import { Button } from "../components/Button";
 import { buscarObjetos } from "../services/api";
 
+const imagenesResiduos = {
+  "Botella de plástico": "/residuos/botella.webp",
+  "Caja de cartón": "/residuos/caja.webp",
+  "Tarro de vidrio": "/residuos/tarro.webp",
+  "Pilas usadas": "/residuos/pilas.webp",
+  "Restos de fruta": "/residuos/fruta.webp",
+  "Lata de conserva": "/residuos/lata.webp"
+};
+
 const CATEGORIAS = ["Todos", "Envases", "Papel", "Vidrio", "Orgánico", "Especiales"];
 
 export function Explore({ userName, openGuide }) {
   const [query, setQuery] = useState("");
-  const [categoria, setCategoria] = useState("Todos");
+  const [categoria, setCategoria] = useState(localStorage.getItem("favCategory") || "Todos");
   const [resultados, setResultados] = useState([]);
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState(null);
@@ -35,7 +44,7 @@ export function Explore({ userName, openGuide }) {
       } finally {
         setCargando(false);
       }
-    }, 500); 
+    }, 500);
 
     return () => clearTimeout(timer);
   }, [query, categoria]);
@@ -49,21 +58,21 @@ export function Explore({ userName, openGuide }) {
 
   return (
     <main className="screen explore-screen">
-      <Header title="Guía de reciclaje" subtitle="Encuentra el lugar correcto" userName={userName}/>
-      
-      <SearchField value={query} onChange={setQuery} autoFocus={false}/>
-      
+      <Header title="Guía de reciclaje" subtitle="Encuentra el lugar correcto" userName={userName} />
+
+      <SearchField value={query} onChange={setQuery} autoFocus={false} />
+
       {validacionError && (
         <p className="form-error" style={{ marginTop: '10px' }} role="alert">
-          <Icon name="info" size={17}/> {validacionError}
+          <Icon name="info" size={17} /> {validacionError}
         </p>
       )}
 
       <div className="chips" role="list">
         {CATEGORIAS.map(cat => (
-          <button 
-            key={cat} 
-            className={categoria === cat ? "chip active" : "chip"} 
+          <button
+            key={cat}
+            className={categoria === cat ? "chip active" : "chip"}
             onClick={() => setCategoria(cat)}
           >
             {cat}
@@ -76,12 +85,12 @@ export function Explore({ userName, openGuide }) {
           <span>Filtros activos:</span>
           {query && (
             <button className="filter-tag" onClick={() => setQuery("")}>
-              "{query}" <Icon name="close" size={12}/>
+              "{query}" <Icon name="close" size={12} />
             </button>
           )}
           {categoria !== "Todos" && (
             <button className="filter-tag" onClick={() => setCategoria("Todos")}>
-              {categoria} <Icon name="close" size={12}/>
+              {categoria} <Icon name="close" size={12} />
             </button>
           )}
           <button className="clear-all" onClick={limpiarFiltros}>Limpiar todo</button>
@@ -96,7 +105,7 @@ export function Explore({ userName, openGuide }) {
 
       {error && !cargando && (
         <div className="empty-state">
-          <span style={{ background: '#fae8e5', color: 'var(--danger)' }}><Icon name="info" size={28}/></span>
+          <span style={{ background: '#fae8e5', color: 'var(--danger)' }}><Icon name="info" size={28} /></span>
           <h2>Error de conexión</h2>
           <p>{error}</p>
           <Button variant="secondary" onClick={() => setQuery(query + " ")}>Reintentar</Button>
@@ -109,24 +118,28 @@ export function Explore({ userName, openGuide }) {
             <strong>{resultados.length} resultados</strong>
             <span>Ordenados por relevancia</span>
           </div>
-          
+
           <div className="item-list">
             {resultados.map(item => (
               <button className="recycle-item" key={item.id} onClick={() => openGuide(item.id)}>
-                <span className={`item-symbol ${item.color}`}>{item.simbolo}</span>
+                <img
+                  src={imagenesResiduos[item.nombre] || "https://via.placeholder.com/55"}
+                  alt={item.nombre}
+                  style={{ width: '55px', height: '55px', borderRadius: '15px', objectFit: 'cover' }}
+                />
                 <span className="item-copy">
                   <strong>{item.nombre}</strong>
                   <small>{item.categoria}</small>
-                  <span><i className={item.color}/>{item.contenedor}</span>
+                  <span><i className={item.color} />{item.contenedor}</span>
                 </span>
-                <Icon name="chevron" size={18}/>
+                <Icon name="chevron" size={18} />
               </button>
             ))}
           </div>
 
           {resultados.length === 0 && (
             <div className="empty-state">
-              <span><Icon name="search" size={28}/></span>
+              <span><Icon name="search" size={28} /></span>
               <h2>No lo encontramos</h2>
               <p>No hay resultados para "{query}". Prueba con otra palabra o cambia de categoría.</p>
               <Button variant="secondary" onClick={limpiarFiltros}>Limpiar filtros</Button>
