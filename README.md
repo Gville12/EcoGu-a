@@ -161,7 +161,7 @@ Para probar la aplicación en local:
 
 **Resultados de Lighthouse:**
 - Rendimiento: 97/100
-- Accesibilidad: 95/100
+- Accesibilidad: 89/100
 - Buenas Prácticas: 100/100
 - SEO: 83/100
 
